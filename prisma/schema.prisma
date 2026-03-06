@@ -1,0 +1,25 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Contact {
+  contact_id Int @id @default(autoincrement())
+  email      String?
+  phone      String?
+  linked_id  Int?   // points to primary contact_id if secondary and if primary then null
+  link_precedence String // 'primary' or 'secondary' 
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([email])
+  @@index([phone])
+  @@index([linked_id]) // @@index means that we can query by this field efficiently
+}
