@@ -1,0 +1,17 @@
+services:
+
+  api:
+    build: .
+    container_name: gse_backend
+
+    ports:
+      - "3000:3000"
+      - "5555:5555"
+
+    volumes:
+      - ./prisma:/app/prisma
+
+    environment:
+      DATABASE_URL: "file:./prisma/dev.db"
+
+    command: sh -c "npx prisma db push && node app.js"
